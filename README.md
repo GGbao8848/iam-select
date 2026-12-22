@@ -42,6 +42,7 @@ iam-select/
 ├── agents/openai.yaml
 └── references/
     ├── routes.md
+    ├── deployment.md
     └── filters.md
 ```
 
@@ -157,6 +158,14 @@ $iam-select 换家公司。我们做海外 B2B SaaS，客户要自带 SSO，
 > 生产网络完全隔离，没有任何外部通信或中继，又要求每次实时调用公网钉钉认证。
 
 当前条件下没有满足全部要求的方案。先明确能否改用本地目录和本地 MFA，或由网络管理方批准受控的身份交换路径。若隔离要求不可变，验收应覆盖完全断网后的冷启动、登录和管理员恢复。
+
+### 9. 机房只有 Windows Server，禁止容器
+
+> 服务器只能使用 Windows Server，不能开 Linux 虚拟机，也不允许容器或源码编译。要接入三个 OIDC 应用，系统重启后必须自动恢复。
+
+先验证 Keycloak 发行包配合 Windows 服务，再比较 Casdoor 的 Windows 二进制与服务托管方式。要求在无人登录的情况下重启服务器，三个应用均可重新认证。若限制仅针对员工电脑，服务器可运行 Linux 容器，则可重新纳入其他候选。
+
+[查看 Windows、Linux、原生安装与容器支持矩阵](skills/iam-select/references/deployment.md)
 
 ## 资料与维护
 

@@ -99,6 +99,10 @@
 | Logto | — | — | — | — | — | — | — |
 | Casdoor | — | — | — | — | — | — | — |
 
+### 平台和安装方式初筛
+
+参见[五款产品的 Windows、Linux、原生安装与容器支持矩阵](skills/iam-select/references/deployment.md)。只允许 Windows Server 原生安装时先验证 Keycloak 和 Casdoor。Linux 禁容器时也可验证 Logto 的 Node.js 路径。允许 Linux 容器时五款都有容器部署资料，仍需核对目标镜像架构、数据库及生产支持范围。
+
 ## 5. 部署和长期运维难度
 
 难度为工程判断，假设团队已能维护 Keycloak、Docker、反向代理和 PostgreSQL。低表示基础服务即可完成试用，中表示需要管理多个进程、初始化任务或插件，中高表示还涉及跨服务状态、路由或复杂升级验证。高可用均需单独设计数据库容灾。
