@@ -1,0 +1,12 @@
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.dump
+*.sql
+*-realm.json
+*-users-*.json
+private/
+backups/
