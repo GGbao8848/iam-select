@@ -10,6 +10,8 @@
 | ZITADEL | 原生待证 | [Linux 指南](https://zitadel.com/docs/self-hosting/deploy/linux)提示 v4 使用 Docker，不据此承诺 v4 全栈原生可用 | [Docker Compose](https://zitadel.com/docs/self-hosting/deploy/compose) | 核实 API、Login、初始化任务、PostgreSQL、主密钥和反代路由。仅有 API 二进制不足以证明整套可用 |
 | Logto | 原生 Windows 生产路径待证 | [CLI 和 Node.js](https://docs.logto.io/logto-oss/get-started-with-oss) 可作为非容器验证路径，核实具体发行版 | [官方 Docker 镜像](https://docs.logto.io/logto-oss/deployment-and-configuration)，体验 Compose 不直接用于生产 | 核实 Node 版本、PostgreSQL 初始化、管理端口和连接器打包 |
 
+主数据库兼容性按[数据库支持与复用矩阵](database.md)独立判断。
+
 ## 判断次序
 
 1. 先确认限制作用在哪一层。员工电脑用 Windows、目录是 AD、宿主机是 Windows Server、必须运行 Windows 容器是四件事。问清是否允许 Linux 虚拟机、容器运行时、外置数据库。允许虚拟机但禁止容器时，虚拟机内仍要原生安装。仅托管时只核对本地代理、目录同步组件等落地要求。

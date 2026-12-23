@@ -42,6 +42,7 @@ iam-select/
 ├── agents/openai.yaml
 └── references/
     ├── routes.md
+    ├── database.md
     ├── deployment.md
     └── filters.md
 ```
@@ -166,6 +167,14 @@ $iam-select 换家公司。我们做海外 B2B SaaS，客户要自带 SSO，
 先验证 Keycloak 发行包配合 Windows 服务，再比较 Casdoor 的 Windows 二进制与服务托管方式。要求在无人登录的情况下重启服务器，三个应用均可重新认证。若限制仅针对员工电脑，服务器可运行 Linux 容器，则可重新纳入其他候选。
 
 [查看 Windows、Linux、原生安装与容器支持矩阵](skills/iam-select/references/deployment.md)
+
+### 10. 只能复用公司现有数据库
+
+> 已有 SQL Server 2022 和 MySQL 8.4，DBA 允许新建独立库，但禁止增加数据库引擎。哪些 IAM 可以入围？
+
+先核对 Keycloak 和 Casdoor 的目标版本。authentik、ZITADEL 4 和 Logto 的标准自部署路径需要 PostgreSQL，即使随 Compose 一起安装也会违反上述限制。如果公司已有可用 PostgreSQL 集群，可重新评估这三款。验收时用 DBA 批准的权限完成初始化、升级和单库恢复。
+
+[查看 SQL Server、MySQL、PostgreSQL 支持与复用矩阵](skills/iam-select/references/database.md)
 
 ## 资料与维护
 
